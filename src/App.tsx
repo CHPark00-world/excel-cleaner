@@ -49,7 +49,7 @@ function App() {
             <strong>{rows.length}</strong>
           </p>
 
-          <table border={1} cellPadding={6} style={{ borderCollapse: "collapse", marginTop: "1rem" }}>
+          <table border={1} cellPadding={6} style={{ borderCollapse: "collapse", marginTop: "1rem", marginLeft: "auto", marginRight: "auto" }}>
             <thead>
               <tr>
                 {columns.map((col) => (
@@ -65,10 +65,10 @@ function App() {
                   ))}
                 </tr>
               ))}
-              <tr style={{ fontWeight: "bold", backgroundColor: "#f0f0f0" }}>
-                {columns.map((col) => (
+              <tr style={{ fontWeight: "bold", backgroundColor: "#2c3e50", color: "#ffffff" }}>
+                {columns.map((col, i) => (
                   <td key={col}>
-                    {col in sums ? sums[col] : ""}
+                    {i === 0 ? "합계" : col in sums ? sums[col] : ""}
                   </td>
                 ))}
               </tr>
